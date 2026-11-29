@@ -14,6 +14,10 @@
   }
 }
 
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("./public/PressStart2P-Regular.woff2") format("woff2");
+}
 img,
 picture,
 video,
@@ -57,10 +61,28 @@ h6 {
   isolation: isolate;
 }
 
+:root {
+  --page-background: #2b1d14;
+  --screen-frame: #0f1a2e;
+  --orange-border: #f28c28;
+  --parchment-board: #efe6cf;
+  --grid-lines: #3a3a3a;
+  --x-red: #e53935;
+  --o-blue: #1e88e5;
+  --title-fade-start: #ffd23f;
+  --title-fade-end: #ff7a00;
+}
+
 body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   height: 100vh;
+  font-family: "Press Start 2p", sans-serif;
+  background-color: var(--page-background);
+  display: flex;
+  min-height: fit-content;
+  justify-content: center;
+  align-items: center;
 }
 
 .container {
@@ -69,6 +91,43 @@ body {
   justify-content: center;
   align-items: center;
   gap: 20px;
+  width: fit-content;
+  padding: 60px 20px;
+  background-color: var(--screen-frame);
+  border: 1px solid;
+  border-radius: 10% / 30%;
+}
+
+.game-detail {
+  display: flex;
+  justify-content: space-between;
+  .game-title {
+    text-align: center;
+    align-items: center;
+    flex-grow: 1;
+    font-size: 48px;
+    color: var(--title-fade-start);
+    background-image: linear-gradient(
+      180deg,
+      var(--title-fade-start),
+      var(--title-fade-end)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  .player-one,
+  .player-two {
+    align-content: flex-end;
+    font-size: 24px;
+  }
+  .player-one {
+    color: var(--x-red);
+  }
+  .player-two {
+    color: var(--o-blue);
+  }
 }
 
 .board {
@@ -105,4 +164,9 @@ body {
       flex-direction: column;
     }
   }
+}
+
+.form-data {
+  display: flex;
+  justify-content: space-between;
 }
