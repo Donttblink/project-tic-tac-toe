@@ -78,11 +78,16 @@ body {
   -webkit-font-smoothing: antialiased;
   height: 100vh;
   font-family: "Press Start 2p", sans-serif;
+}
+
+.tv {
   background-color: var(--page-background);
   display: flex;
   min-height: fit-content;
   justify-content: center;
   align-items: center;
+  padding: 32px;
+  width: fit-content;
 }
 
 .container {
@@ -94,8 +99,20 @@ body {
   width: fit-content;
   padding: 60px 20px;
   background-color: var(--screen-frame);
-  border: 1px solid;
-  border-radius: 10% / 30%;
+  border-radius: 50% / 6%;
+  position: relative;
+  isolation: isolate;
+  &::before {
+    position: absolute;
+    content: "";
+    top: 6%;
+    bottom: 6%;
+    left: -3%;
+    right: -3%;
+    background: inherit;
+    border-radius: 3% / 50%;
+    z-index: -1;
+  }
 }
 
 .game-detail {
