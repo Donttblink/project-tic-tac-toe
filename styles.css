@@ -62,7 +62,9 @@ h6 {
 }
 
 :root {
-  --page-background: #2b1d14;
+  --wood-dark: #2b1d14;
+  --wood-mid: #4a3020;
+  --wood-light: #6b4530;
   --screen-frame: #0f1a2e;
   --orange-border: #f28c28;
   --parchment-board: #efe6cf;
@@ -71,23 +73,41 @@ h6 {
   --o-blue: #1e88e5;
   --title-fade-start: #ffd23f;
   --title-fade-end: #ff7a00;
+  --responsive-size: clamp(300px, 80vmin, 500px);
 }
 
 body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  height: 100vh;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   font-family: "Press Start 2p", sans-serif;
+  background-color: grey;
 }
 
 .tv {
-  background-color: var(--page-background);
-  display: flex;
-  min-height: fit-content;
-  justify-content: center;
-  align-items: center;
-  padding: 32px;
+  background:
+    repeating-linear-gradient(
+      92deg,
+      transparent 0px,
+      transparent 6px,
+      rgba(43, 29, 20, 0.35) 6px,
+      rgba(43, 29, 20, 0.35) 7px,
+      transparent 7px,
+      transparent 15px,
+      rgba(43, 29, 20, 0.2) 15px,
+      rgba(43, 29, 20, 0.2) 17px
+    ),
+    linear-gradient(92deg, var(--wood-light), var(--wood-mid));
+  box-shadow:
+    inset 0px 0px 18px 16px rgb(39 23 1 / 95%),
+    0 12px 30px 0 rgb(0, 0, 0, 0.6);
+  padding: 72px;
   width: fit-content;
+  border-radius: 40px;
+  border: 20px ridge #8a8a8a;
 }
 
 .container {
@@ -96,7 +116,7 @@ body {
   justify-content: center;
   align-items: center;
   gap: 20px;
-  width: fit-content;
+  min-width: calc(var(--responsive-size) + 320px);
   padding: 60px 20px;
   background-color: var(--screen-frame);
   border-radius: 50% / 6%;
@@ -115,29 +135,30 @@ body {
   }
 }
 
+.game-title {
+  text-align: center;
+  align-items: center;
+  flex-grow: 1;
+  font-size: 24px;
+  color: var(--title-fade-start);
+  background-image: linear-gradient(
+    180deg,
+    var(--title-fade-start),
+    var(--title-fade-end)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
 .game-detail {
   display: flex;
   justify-content: space-between;
-  .game-title {
-    text-align: center;
-    align-items: center;
-    flex-grow: 1;
-    font-size: 48px;
-    color: var(--title-fade-start);
-    background-image: linear-gradient(
-      180deg,
-      var(--title-fade-start),
-      var(--title-fade-end)
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
+  width: var(--responsive-size);
   .player-one,
   .player-two {
     align-content: flex-end;
-    font-size: 24px;
+    font-size: 14px;
   }
   .player-one {
     color: var(--x-red);
@@ -149,8 +170,8 @@ body {
 
 .board {
   display: grid;
-  height: 500px;
-  width: 500px;
+  aspect-ratio: 1;
+  width: var(--responsive-size);
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   border: 1px solid black;
@@ -169,21 +190,24 @@ body {
   background: lightsalmon;
   cursor: pointer;
 }
+
 .player-names {
   &.hidden {
     display: none;
   }
   .form-data {
     display: flex;
-    gap: 80px;
+    width: var(--responsive-size);
+    justify-content: space-between;
     .form-row {
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      width: 45%;
     }
   }
 }
 
-.form-data {
-  display: flex;
-  justify-content: space-between;
+.turn {
+  font-size: 14px;
 }
