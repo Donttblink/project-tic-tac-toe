@@ -187,6 +187,7 @@ function ScreenController() {
   const playerNameForm = document.querySelector(".player-names");
   const playerOneName = document.querySelector(".player-one-name");
   const playerTwoName = document.querySelector(".player-two-name");
+  const screen = document.querySelector(".tv");
 
   const updateScreen = (result) => {
     boardDiv.textContent = "";
@@ -199,7 +200,7 @@ function ScreenController() {
     } else if (result === "tie") {
       playerTurnDiv.textContent = "The board is full. Cat's game.";
     } else if (result === "start") {
-      playerTurnDiv.textContent = "Press New Game to Start";
+      playerTurnDiv.textContent = "Click To Start";
     } else {
       playerTurnDiv.textContent = `${activePlayer.name}'s turn. Pick your cell!`;
     }
@@ -243,6 +244,7 @@ function ScreenController() {
     updateScreen();
   }
 
+  screen.addEventListener("click", newGameHandler, { once: true });
   boardDiv.addEventListener("click", clickHandlerBoard);
   newGameBtn.addEventListener("click", newGameHandler);
   updateScreen("start");
