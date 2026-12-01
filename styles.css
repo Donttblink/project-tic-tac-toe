@@ -76,6 +76,10 @@ h6 {
   --responsive-size: clamp(300px, 80vmin, 500px);
 }
 
+.hidden {
+  display: none;
+}
+
 body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -159,6 +163,16 @@ body {
   .player-two {
     align-content: flex-end;
     font-size: 14px;
+    .player-one-name,
+    .player-two-name {
+      cursor: pointer;
+    }
+    input {
+      width: 12ch;
+      font-size: inherit;
+      color: inherit;
+      background: transparent;
+    }
   }
   .player-one {
     color: var(--x-red);
@@ -189,23 +203,6 @@ body {
   border: 1px solid plum;
   background: lightsalmon;
   cursor: pointer;
-}
-
-.player-names {
-  &.hidden {
-    display: none;
-  }
-  .form-data {
-    display: flex;
-    width: var(--responsive-size);
-    justify-content: space-between;
-    .form-row {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      width: 45%;
-    }
-  }
 }
 
 .turn {

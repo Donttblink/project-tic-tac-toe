@@ -49,8 +49,8 @@ function Gameboard() {
 }
 
 function GameController(
-  playerOneName = "Player X",
-  playerTwoName = "Player O",
+  playerOneName = "Player One",
+  playerTwoName = "Player Two",
 ) {
   const board = Gameboard();
 
@@ -58,6 +58,15 @@ function GameController(
     { name: playerOneName, token: "X" },
     { name: playerTwoName, token: "O" },
   ];
+
+  const score = { X: 0, O: 0 };
+
+  const getScores = () => score;
+
+  const resetScores = () => {
+    score.X = 0;
+    score.O = 0;
+  };
 
   let activePlayer = players[0];
 
@@ -154,6 +163,7 @@ function GameController(
     if (gameOver) {
       board.printBoard();
       console.log(`${activePlayer.name} gets first turn for winning.`);
+      score[activePlayer.token] += 1;
       return "win";
     }
 
@@ -175,21 +185,24 @@ function GameController(
     getBoard: board.getBoard,
     resetBoard: board.resetBoard,
     setPlayerNames,
+    getScores,
+    resetScores,
   };
 }
 
 function ScreenController() {
   const game = GameController();
   let gameOver = true;
+  let lastResult = "start";
   const playerTurnDiv = document.querySelector(".turn");
   const boardDiv = document.querySelector(".board");
   const newGameBtn = document.querySelector(".new-game");
-  const playerNameForm = document.querySelector(".player-names");
   const playerOneName = document.querySelector(".player-one-name");
   const playerTwoName = document.querySelector(".player-two-name");
   const screen = document.querySelector(".tv");
 
   const updateScreen = (result) => {
+    lastResult = result;
     boardDiv.textContent = "";
 
     const board = game.getBoard();
@@ -221,26 +234,35 @@ function ScreenController() {
     const selectedCellRow = e.target.dataset.row;
     const selectedCellColumn = e.target.dataset.column;
 
-    if (gameOver || (!selectedCellRow && !selectedCellColumn)) return;
+    if (!selectedCellRow && !selectedCellColumn) return;
+    if (gameOver) {
+      gameOver = false;
+      game.resetBoard();
+      updateScreen();
+      return;
+    }
 
     const result = game.playRound(selectedCellRow, selectedCellColumn);
 
     if (result === "win" || result === "tie") {
       gameOver = true;
-      playerNameForm.classList.remove("hidden");
     }
 
     updateScreen(result);
   }
 
+  function nameChangeHandler() {
+    game.setPlayerNames(
+      playerOneName.value || "Player One",
+      playerTwoName.value || "Player Two",
+    );
+    updateScreen(lastResult);
+  }
+
   function newGameHandler() {
     gameOver = false;
+    game.resetScores();
     game.resetBoard();
-    playerNameForm.classList.add("hidden");
-    game.setPlayerNames(
-      playerOneName.value || "Player X",
-      playerTwoName.value || "Player O",
-    );
     updateScreen();
   }
 

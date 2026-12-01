@@ -13,20 +13,18 @@
         <div>
           <div class="game-title">TIC-TAC-TOE</div>
           <div class="game-detail">
-            <label class="player-one">Player One</label>
-
-            <label class="player-two">Player Two</label>
-          </div>
-          <form class="player-names">
-            <div class="form-data">
-              <div class="form-row">
-                <input class="player-one-name" />
-              </div>
-              <div class="form-row">
-                <input class="player-two-name" />
-              </div>
+            <div class="player-one">
+              <span class="player-one-name">Player One</span>
+              <input class="player-one-input hidden" maxlength="12" />
+              <span>: X</span>
             </div>
-          </form>
+
+            <div class="player-two">
+              <span class="player-two-name">Player Two</span>
+              <input class="player-two-input hidden" maxlength="12" />
+              <span>: O</span>
+            </div>
+          </div>
         </div>
         <div class="board"></div>
         <button class="new-game">New Game</button>
