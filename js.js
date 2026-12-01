@@ -254,7 +254,7 @@ function ScreenController() {
   }
 
   function saveName(span, input, fallback) {
-    span.textContent = input.value || fallback;
+    span.textContent = input.value.trim() || fallback;
     input.classList.add("hidden");
     span.classList.remove("hidden");
     game.setPlayerNames(playerOneName.textContent, playerTwoName.textContent);
