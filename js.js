@@ -199,6 +199,8 @@ function ScreenController() {
   const newGameBtn = document.querySelector(".new-game");
   const playerOneName = document.querySelector(".player-one-name");
   const playerTwoName = document.querySelector(".player-two-name");
+  const playerOneInput = document.querySelector(".player-one-input");
+  const playerTwoInput = document.querySelector(".player-two-input");
   const screen = document.querySelector(".tv");
 
   const updateScreen = (result) => {
@@ -251,12 +253,19 @@ function ScreenController() {
     updateScreen(result);
   }
 
-  function nameChangeHandler() {
-    game.setPlayerNames(
-      playerOneName.value || "Player One",
-      playerTwoName.value || "Player Two",
-    );
+  function saveName(span, input, fallback) {
+    span.textContent = input.value || fallback;
+    input.classList.add("hidden");
+    span.classList.remove("hidden");
+    game.setPlayerNames(playerOneName.textContent, playerTwoName.textContent);
     updateScreen(lastResult);
+  }
+
+  function editName(span, input) {
+    span.classList.add("hidden");
+    input.classList.remove("hidden");
+    input.value = span.textContent;
+    input.focus();
   }
 
   function newGameHandler() {
@@ -270,6 +279,28 @@ function ScreenController() {
   boardDiv.addEventListener("click", clickHandlerBoard);
   newGameBtn.addEventListener("click", newGameHandler);
   updateScreen("start");
+  playerOneName.addEventListener("click", () =>
+    editName(playerOneName, playerOneInput),
+  );
+  playerOneInput.addEventListener("blur", () =>
+    saveName(playerOneName, playerOneInput, "Player One"),
+  );
+  playerOneInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      playerOneInput.blur();
+    }
+  });
+  playerTwoName.addEventListener("click", () =>
+    editName(playerTwoName, playerTwoInput),
+  );
+  playerTwoInput.addEventListener("blur", () =>
+    saveName(playerTwoName, playerTwoInput, "Player Two"),
+  );
+  playerTwoInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      playerTwoInput.blur();
+    }
+  });
 }
 
 ScreenController();
