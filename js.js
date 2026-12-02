@@ -217,14 +217,17 @@ function ScreenController() {
     p1Meter.style.width = `${(scores.X / maxScore) * 100}%`;
     p2Meter.style.width = `${(scores.O / maxScore) * 100}%`;
 
+    playerTurnDiv.classList.remove("x", "o");
     if (result === "win") {
-      playerTurnDiv.textContent = `${activePlayer.name} got three in a row! They Reign Supreme!`;
+      playerTurnDiv.classList.add(activePlayer.token.toLowerCase());
+      playerTurnDiv.textContent = `${activePlayer.token} got three in a row!`;
     } else if (result === "tie") {
-      playerTurnDiv.textContent = "The board is full. Cat's game.";
+      playerTurnDiv.textContent = "Cat's game.";
     } else if (result === "start") {
       playerTurnDiv.textContent = "Click To Start";
     } else {
-      playerTurnDiv.textContent = `${activePlayer.name}'s turn. Pick your cell!`;
+      playerTurnDiv.classList.add(activePlayer.token.toLowerCase());
+      playerTurnDiv.textContent = `${activePlayer.token}'s turn!`;
     }
 
     board.forEach((row, rowIndex) => {
@@ -234,6 +237,9 @@ function ScreenController() {
         cellButton.dataset.row = rowIndex;
         cellButton.dataset.column = colIndex;
         cellButton.textContent = cell.getValue();
+        if (cellButton.textContent !== "") {
+          cellButton.classList.add(cell.getValue().toLowerCase());
+        }
         boardDiv.appendChild(cellButton);
       });
     });
