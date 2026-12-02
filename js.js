@@ -192,6 +192,7 @@ function GameController(
 
 function ScreenController() {
   const game = GameController();
+  const maxScore = 10;
   let gameOver = true;
   let lastResult = "start";
   const playerTurnDiv = document.querySelector(".turn");
@@ -202,13 +203,19 @@ function ScreenController() {
   const playerOneInput = document.querySelector(".player-one-input");
   const playerTwoInput = document.querySelector(".player-two-input");
   const screen = document.querySelector(".tv");
+  const p1Meter = document.querySelector(".p1-fill");
+  const p2Meter = document.querySelector(".p2-fill");
 
   const updateScreen = (result) => {
     lastResult = result;
     boardDiv.textContent = "";
+    const scores = game.getScores();
 
     const board = game.getBoard();
     const activePlayer = game.getActivePlayer();
+
+    p1Meter.style.width = `${(scores.X / maxScore) * 100}%`;
+    p2Meter.style.width = `${(scores.O / maxScore) * 100}%`;
 
     if (result === "win") {
       playerTurnDiv.textContent = `${activePlayer.name} got three in a row! They Reign Supreme!`;
